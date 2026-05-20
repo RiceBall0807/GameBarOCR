@@ -62,13 +62,6 @@ namespace GameBarOCR.Backend
                 {
                     lastOcrTime = DateTime.Now;
                     
-                    // 為了除錯，我們把截下來的圖片存起來看看
-                    try {
-                        string debugPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "debug_capture.png");
-                        bmp.Save(debugPath, System.Drawing.Imaging.ImageFormat.Png);
-                        Console.WriteLine($"[除錯] 截圖已儲存至 {debugPath}");
-                    } catch { }
-
                     // 為了不阻塞 UI/截圖執行緒，我們把 OCR 放進背景跑
                     Task.Run(() => 
                     {
